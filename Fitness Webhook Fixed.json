@@ -1,0 +1,93 @@
+{
+  "name": "Fitness Webhook Fixed",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fitness",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "92383a81-e197-4da6-8140-301264a1d872",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "508cc3c6-68e4-42af-9707-fb230a14f779"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://glaring-astronomy-widget.ngrok-free.dev/predict",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "92114f52-ad39-41a7-b9d8-c8804311c56a",
+      "name": "Call FastAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        256,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "4d044dc6-3fda-40e2-a84e-5ea4b2df269f",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Call FastAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call FastAPI": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "c5933a71-0909-4a64-b78f-a23b06efb2c3",
+  "meta": {
+    "instanceId": "a589e9b709d268e5910ee6993e06f3e43d05147f85934dd12537a81ffe8588e7"
+  },
+  "nodeGroups": [],
+  "id": "N6fYgmChvAkXHzDM",
+  "tags": []
+}

@@ -1,0 +1,65 @@
+{
+  "name": "fitness mcp server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "fitness-mcp"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f22ade51-28bc-4bea-98e4-63980ae71808",
+      "name": "MCP Server Trigger",
+      "webhookId": "5bdb1779-72c2-434e-9f06-4217a676e01b"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Predicts fitness level (beginner, intermediate, advanced). Always use this for fitness level questions. Needs age, bmi, workout_days, pushups, resting_hr.",
+        "method": "POST",
+        "url": " https://glaring-astronomy-widget.ngrok-free.dev/predict",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"age\": {{ $fromAI('age', 'Age, 18 to 60', 'number') }},\n  \"bmi\": {{ $fromAI('bmi', 'BMI, 16 to 40', 'number') }},\n  \"workout_days\": {{ $fromAI('workout_days', 'Workout days per week, 0 to 7', 'number') }},\n  \"pushups\": {{ $fromAI('pushups', 'Pushups, 0 to 60', 'number') }},\n  \"resting_hr\": {{ $fromAI('resting_hr', 'Resting heart rate, 48 to 105', 'number') }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        96,
+        208
+      ],
+      "id": "81b8d41d-5d58-40b4-bc3c-ad4af74061bb",
+      "name": "predict_fitness_level"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "predict_fitness_level": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "d6a85eb5-41a5-41da-a7b3-77437e07eff6",
+  "meta": {
+    "instanceId": "a589e9b709d268e5910ee6993e06f3e43d05147f85934dd12537a81ffe8588e7"
+  },
+  "nodeGroups": [],
+  "id": "pL48kxRnvZwMLs2y",
+  "tags": []
+}

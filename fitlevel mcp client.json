@@ -1,0 +1,120 @@
+{
+  "name": "fitlevel mcp client",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "509e1e41-1165-4f1e-b041-7b48e91c2105",
+      "name": "When chat message received",
+      "webhookId": "9b2dc3a8-3117-4d6d-8155-3dbba3dbc6fa"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "10ec9b1d-a5c3-485c-8419-2e74f64a776e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        176
+      ],
+      "id": "573f1ab4-b99c-435c-9332-39de21259868",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "dqBpEi3gIZcicFnC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://sarak09.app.n8n.cloud/mcp/fitness-mcp",
+        "include": "selected",
+        "includeTools": [
+          "predict_fitness_level"
+        ],
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        432,
+        224
+      ],
+      "id": "7bdc2951-079e-4a01-938b-00531ebfa91a",
+      "name": "MCP Client"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "f09e5f92-63be-44bf-831c-d2d6b463cfe0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a589e9b709d268e5910ee6993e06f3e43d05147f85934dd12537a81ffe8588e7"
+  },
+  "nodeGroups": [],
+  "id": "B2IIDPPSeI60nJu1",
+  "tags": []
+}
