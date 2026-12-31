@@ -1,0 +1,6 @@
+{
+  "name": "FitLevel",
+  "description": "A responsive fitness level predictor, MCP server overview, and chat client with a soft dark glassmorphism interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Server — FitLevel</title>
+    <meta
+      name="description"
+      content="Reference documentation for the FitLevel MCP Server endpoint, predict_fitness_level tool, input schema, and architecture flow."
+    />
+    <meta property="og:title" content="MCP Server — FitLevel" />
+    <meta
+      property="og:description"
+      content="Reference documentation for the FitLevel MCP Server endpoint, predict_fitness_level tool, input schema, and architecture flow."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="mcp-server.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="glow-orb glow-lavender"></div>
+      <div class="glow-orb glow-teal"></div>
+      <div class="glow-orb glow-bottom"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="index.html" class="brand" aria-label="FitLevel Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          FitLevel
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Predict</a>
+          <a href="mcp-server.html" class="nav-link" aria-current="page">MCP Server</a>
+          <a href="mcp-client.html" class="nav-link">MCP Client</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="index.html#predict" class="btn btn-primary btn-sm">Check my level</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Predict</a>
+      <a href="mcp-server.html" class="nav-link" aria-current="page">MCP Server</a>
+      <a href="mcp-client.html" class="nav-link">MCP Client</a>
+      <a href="index.html#predict" class="btn btn-primary">Check my level</a>
+    </nav>
+
+    <main>
+      <div class="container">
+        <section class="page-intro fade-in">
+          <p class="hero-kicker">Model Context Protocol Reference</p>
+          <h1>MCP Server overview</h1>
+          <p>
+            Connect any MCP-compatible client to the FitLevel server endpoint below to expose
+            the fitness prediction tool inside your assistant workflows. This page is for
+            reference only and sends no network requests.
+          </p>
+        </section>
+
+        <!-- Server Link Card -->
+        <section class="glass-card endpoint-card fade-in fade-in-delay-1" aria-labelledby="endpointHeading">
+          <p class="endpoint-label" id="endpointHeading">MCP Server Endpoint</p>
+          <div class="endpoint-row">
+            <code class="endpoint-url" id="mcpEndpointUrl">https://sarak09.app.n8n.cloud/mcp/fitness-mcp</code>
+            <button type="button" class="btn btn-primary btn-sm" id="copyEndpointBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyEndpointLabel">Copy URL</span>
+            </button>
+          </div>
+          <p class="endpoint-note" id="copyFeedback" aria-live="polite">
+            Copy this link into your MCP client configuration. No requests are made from this browser page.
+          </p>
+        </section>
+
+        <!-- Tool Card + Input Table -->
+        <section class="mcp-two-col fade-in fade-in-delay-2">
+          <article class="glass-card tool-card" aria-labelledby="toolHeading">
+            <p class="endpoint-label">Available Tool</p>
+            <h2 class="tool-name" id="toolHeading">predict_fitness_level</h2>
+            <p class="tool-desc">
+              Accepts five validated numeric health and activity metrics, forwards them to
+              the prediction API, and returns a fitness level classification along with a
+              model confidence score.
+            </p>
+
+            <div class="tool-meta-list">
+              <div class="tool-meta-item">
+                <span class="tool-meta-key">Input count</span>
+                <span class="tool-meta-val tabular">5 required numbers</span>
+              </div>
+              <div class="tool-meta-item">
+                <span class="tool-meta-key">Output fields</span>
+                <span class="tool-meta-val mono">level, confidence</span>
+              </div>
+              <div class="tool-meta-item">
+                <span class="tool-meta-key">Access mode</span>
+                <span class="tool-meta-val">Read-only documentation</span>
+              </div>
+            </div>
+
+            <pre class="code-sample" aria-label="Sample JSON response">{
+  "level": "advanced",
+  "confidence": 0.973
+}</pre>
+          </article>
+
+          <article class="glass-card table-card" aria-labelledby="inputsHeading">
+            <h2 class="section-title" id="inputsHeading">Input parameters</h2>
+            <p class="section-desc">Exact JSON keys and accepted ranges expected by the tool.</p>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Parameter key</th>
+                    <th scope="col">Type</th>
+                    <th scope="col" class="num-col">Range</th>
+                    <th scope="col">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="key-cell">age</td>
+                    <td>Integer</td>
+                    <td class="num-cell">18 – 60</td>
+                    <td>Age in years</td>
+                  </tr>
+                  <tr>
+                    <td class="key-cell">bmi</td>
+                    <td>Number</td>
+                    <td class="num-cell">16 – 40</td>
+                    <td>Body mass index (decimals allowed)</td>
+                  </tr>
+                  <tr>
+                    <td class="key-cell">workout_days</td>
+                    <td>Integer</td>
+                    <td class="num-cell">0 – 7</td>
+                    <td>Workouts per week</td>
+                  </tr>
+                  <tr>
+                    <td class="key-cell">pushups</td>
+                    <td>Integer</td>
+                    <td class="num-cell">0 – 60</td>
+                    <td>Continuous push-ups completed</td>
+                  </tr>
+                  <tr>
+                    <td class="key-cell">resting_hr</td>
+                    <td>Integer</td>
+                    <td class="num-cell">48 – 105</td>
+                    <td>Resting heart rate (bpm)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Flow Diagram -->
+        <section class="glass-card flow-card fade-in fade-in-delay-3" aria-labelledby="flowHeading">
+          <h2 class="section-title" id="flowHeading">Request flow</h2>
+          <p class="section-desc">How a fitness prediction moves from client conversation to model output.</p>
+
+          <div class="flow-track" role="list" aria-label="Architecture flow diagram">
+            <div class="flow-step" role="listitem">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>MCP Client</h3>
+                <p>Sends natural language or structured tool calls</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </div>
+
+            <div class="flow-step" role="listitem">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="13" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="7" x2="6.01" y2="7"></line>
+                  <line x1="6" y1="17" x2="6.01" y2="17"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>n8n MCP Server</h3>
+                <p>Exposes the predict_fitness_level tool</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </div>
+
+            <div class="flow-step" role="listitem">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>FastAPI</h3>
+                <p>Validates inputs and orchestrates inference</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </div>
+
+            <div class="flow-step" role="listitem">
+              <div class="flow-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 3"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Model</h3>
+                <p>Returns fitness level and confidence score</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">Demo trained on synthetic data. Not medical advice.</p>
+        <div class="footer-links">
+          <a href="index.html">Predict</a>
+          <a href="mcp-server.html">MCP Server</a>
+          <a href="mcp-client.html">MCP Client</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
